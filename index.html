@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry Tale - Undertale × Geometry Dash</title>
+    <meta name="description"
+        content="Undertale-styled Geometry Dash levels featuring all game modes, pixel art, chiptune energy, and determination.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+        <!-- Dialogue Box -->
+        <div id="dialogue-box" class="hidden">
+            <p id="dialogue-text">* The geometry fills you with DETERMINATION.</p>
+        </div>
+
+        <!-- UI Layer -->
+        <div id="ui-layer">
+            <!-- Home Screen -->
+            <div id="home-screen" class="screen active">
+                <h1 class="title glow">GEOMETRY TALE</h1>
+                <p class="subtitle">* In this world, it's JUMP or BE JUMPED.</p>
+
+                <div class="level-select">
+                    <h2 class="section-title">THE RUINS</h2>
+                    <div class="level-grid">
+                        <button class="level-btn" onclick="startGame(1)">
+                            <span class="level-num">1</span>
+                            <span class="level-name">Ruins of Rhythm</span>
+                            <span class="level-diff">★</span>
+                        </button>
+                        <button class="level-btn" onclick="startGame(2)">
+                            <span class="level-num">2</span>
+                            <span class="level-name">Snowdin Sprint</span>
+                            <span class="level-diff">★★</span>
+                        </button>
+                        <button class="level-btn" onclick="startGame(3)">
+                            <span class="level-num">3</span>
+                            <span class="level-name">Waterfall Waves</span>
+                            <span class="level-diff">★★★</span>
+                        </button>
+                    </div>
+
+                    <h2 class="section-title">HOTLAND</h2>
+                    <div class="level-grid">
+                        <button class="level-btn" onclick="startGame(4)">
+                            <span class="level-num">4</span>
+                            <span class="level-name">Hotland Hazard</span>
+                            <span class="level-diff">★★★★★</span>
+                        </button>
+                        <button class="level-btn" onclick="startGame(5)">
+                            <span class="level-num">5</span>
+                            <span class="level-name">Determination Protocol</span>
+                            <span class="level-diff">★★★★★★</span>
+                        </button>
+                        <button class="level-btn" onclick="startGame(6)">
+                            <span class="level-num">6</span>
+                            <span class="level-name">Spider Dance Challenge</span>
+                            <span class="level-diff">★★★★★★★</span>
+                        </button>
+                    </div>
+
+                    <h2 class="section-title">THE CORE</h2>
+                    <div class="level-grid">
+                        <button class="level-btn" onclick="startGame(7)">
+                            <span class="level-num">7</span>
+                            <span class="level-name">Megalovania Madness</span>
+                            <span class="level-diff">★★★★★★★★</span>
+                        </button>
+                        <button class="level-btn" onclick="startGame(8)">
+                            <span class="level-num">8</span>
+                            <span class="level-name">Heartache Heights</span>
+                            <span class="level-diff">★★★★★</span>
+                        </button>
+                        <button class="level-btn" onclick="startGame(9)">
+                            <span class="level-num">9</span>
+                            <span class="level-name">CORE Processing</span>
+                            <span class="level-diff">★★★★★★★★★</span>
+                        </button>
+                    </div>
+
+                    <h2 class="section-title">THE BARRIER</h2>
+                    <div class="level-grid">
+                        <button class="level-btn" onclick="startGame(10)">
+                            <span class="level-num">10</span>
+                            <span class="level-name">Hopes and Dreams</span>
+                            <span class="level-diff extreme">EXTREME</span>
+                        </button>
+                        <button class="level-btn" onclick="startGame(11)">
+                            <span class="level-num">11</span>
+                            <span class="level-name">SAVE the World</span>
+                            <span class="level-diff extreme">EXTREME</span>
+                        </button>
+                        <button class="level-btn bonus" onclick="startGame(12)">
+                            <span class="level-num">☆</span>
+                            <span class="level-name">Long Elevator</span>
+                            <span class="level-diff">AUTO</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="screen hidden">
+                <h1 class="title red shake">GAME OVER</h1>
+                <p class="subtitle" id="death-message">* geeettttt dunked on!!!</p>
+                <p class="stats">Attempt #<span id="attempt-display">1</span></p>
+                <div class="menu-options">
+                    <button class="menu-btn" onclick="resetLevel()">
+                        <span class="btn-icon">♥</span> TRY AGAIN
+                    </button>
+                    <button class="menu-btn" onclick="showHome()">
+                        <span class="btn-icon">✕</span> MENU
+                    </button>
+                </div>
+            </div>
+
+            <!-- Victory Screen -->
+            <div id="victory-screen" class="screen hidden">
+                <h1 class="title yellow pulse">VICTORY!</h1>
+                <p class="subtitle">* Despite everything, it's still you.</p>
+                <p class="stats">Completed in <span id="victory-attempts">1</span> attempts!</p>
+                <div class="menu-options">
+                    <button class="menu-btn" onclick="nextLevel()">
+                        <span class="btn-icon">→</span> NEXT LEVEL
+                    </button>
+                    <button class="menu-btn" onclick="showHome()">
+                        <span class="btn-icon">☆</span> MENU
+                    </button>
+                </div>
+            </div>
+
+            <!-- HUD -->
+            <div id="hud" class="hidden">
+                <div class="hud-left">
+                    <div id="level-info">
+                        <div id="level-name">LEVEL 1</div>
+                        <div id="level-title">Ruins of Rhythm</div>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <div id="mode-display">CUBE</div>
+                    <div id="attempt-counter">Attempt: 1</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions -->
+    <div id="instructions">
+        <p>CONTROLS: <strong>SPACE / CLICK / ↑</strong> to Jump/Fly</p>
+        <p class="subtitle-small">* Stay determined.</p>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
